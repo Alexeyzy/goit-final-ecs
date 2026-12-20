@@ -24,7 +24,16 @@ resource "aws_sns_topic_policy" "alerts" {
         Principal = {
           AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
         }
-        Action   = "SNS:*"
+        Action = [
+          "SNS:Publish",
+          "SNS:Subscribe",
+          "SNS:GetTopicAttributes",
+          "SNS:SetTopicAttributes",
+          "SNS:ListSubscriptionsByTopic",
+          "SNS:AddPermission",
+          "SNS:RemovePermission",
+          "SNS:DeleteTopic"
+        ]
         Resource = aws_sns_topic.alerts.arn
       },
       {
