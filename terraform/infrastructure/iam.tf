@@ -1,5 +1,6 @@
 resource "aws_iam_role" "task" {
-  name = "${var.project_name}-task-role"
+  name                 = "focc-alexeyzy-final-ecs-task"
+  permissions_boundary = data.aws_iam_policy.lab_boundary.arn
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"

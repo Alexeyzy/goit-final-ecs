@@ -20,7 +20,8 @@ resource "aws_cloudwatch_log_group" "ecs" {
 
 # 3. ECS Task Execution Role
 resource "aws_iam_role" "execution" {
-  name = "${var.project_name}-execution-role"
+  name                 = "focc-alexeyzy-final-ecs-execution"
+  permissions_boundary = data.aws_iam_policy.lab_boundary.arn
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
